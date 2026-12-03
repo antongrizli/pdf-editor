@@ -1,0 +1,28 @@
+[advisories]
+# These are "unmaintained" notices (no vulnerability, no patched version exists).
+# OWNER SIGN-OFF REQUIRED: these were added to make `cargo deny` pass; re-check on each upgrade.
+ignore = [
+    { id = "RUSTSEC-2024-0370", reason = "proc-macro-error: build-time proc macro via glib-macros 0.18 in tauri's Linux GTK stack (muda/tao/wry/webkit2gtk); not in the shipped code; goes away when tauri moves off gtk-rs 0.18" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono: transitive via pdfium-render 0.9 only (its PDF date types); our code does not use chrono; goes away when pdfium-render drops or replaces it" },
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "OFL-1.1",
+    # File-level weak copyleft, unmodified transitive deps of tauri (never GPL/LGPL/AGPL):
+    # cssparser, cssparser-macros, dtoa-short, selectors, option-ext.
+    "MPL-2.0",
+    # Apache-2.0 plus a permissive exception; transitive dep of tauri: target-lexicon.
+    "Apache-2.0 WITH LLVM-exception",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+ignore = true

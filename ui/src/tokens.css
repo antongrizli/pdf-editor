@@ -1,0 +1,60 @@
+/*
+ * Design tokens for the window. The contrast-tested base palette (--bg, --fg, --accent, ...)
+ * lives in styles.css; these tokens name how the interface uses it and add what it lacks.
+ */
+:root {
+  --surface: var(--bg);
+  --surface-raised: var(--bg);
+  --chrome: var(--bg-chrome);
+  --text: var(--fg);
+  --text-muted: var(--fg-muted);
+  --line: var(--border);
+
+  --accent-soft: #2563eb26;
+  /* Marks drawn on the white page keep one colour in both schemes: the page does not darken. */
+  --on-paper-accent: #2563eb;
+  --on-paper-accent-soft: #2563eb26;
+  --on-paper-warning: #b45309;
+  --on-paper-danger: #dc2626;
+  --danger: #dc2626;
+  --warning: #b45309;
+  --overlap-fill: #dc262638;
+  --scrim: #0006;
+  --highlight: #facc1566;
+  --highlight-active: #f9731599;
+  --highlight-ring: #ea580c;
+
+  /* The page itself stays white in both schemes: it is paper, not chrome. */
+  --paper: #ffffff;
+  --ink: #000000;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 4px #0006;
+  --shadow-2: 0 4px 16px #0003;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-size-ui: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-raised: #262626;
+    --accent-soft: #60a5fa33;
+    --danger: #f87171;
+    --warning: #fbbf24;
+    --scrim: #000a;
+    --shadow-1: 0 1px 4px #000a;
+    --shadow-2: 0 4px 16px #000c;
+  }
+}

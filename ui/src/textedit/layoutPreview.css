@@ -1,0 +1,15 @@
+.text-layout-marks { position: absolute; inset: 0; pointer-events: none; }
+.text-layout-outline, .text-layout-marks .overlap { position: absolute; box-sizing: border-box; }
+.text-layout-outline { outline: 1px dashed var(--on-paper-accent); }
+.text-layout-marks .overlap { background: var(--overlap-fill); outline: 1px solid var(--on-paper-danger); }
+.text-layout-status {
+  position: absolute;
+  margin-top: 4px;
+  width: max-content;
+  max-width: 260px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: var(--banner-bg);
+  color: var(--banner-fg);
+  font-size: 12px;
+}

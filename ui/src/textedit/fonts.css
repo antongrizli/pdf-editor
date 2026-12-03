@@ -1,0 +1,244 @@
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSans-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSans-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSans-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSans-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSerif-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSerif-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSerif-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSerif-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSansMono-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/noto/NotoSansMono-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Carlito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/carlito/Carlito-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Carlito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/carlito/Carlito-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Carlito';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/carlito/Carlito-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Carlito';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/carlito/Carlito-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Caladea';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/caladea/Caladea-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Caladea';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/caladea/Caladea-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Caladea';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/caladea/Caladea-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Caladea';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/caladea/Caladea-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSans-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSans-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSans-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSans-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSerif-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSerif-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSerif-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Serif';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationSerif-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationMono-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationMono-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationMono-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Liberation Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/liberation/LiberationMono-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Selawik';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/selawik/Selawik-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Selawik';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../crates/fonts/assets/selawik/Selawik-Bold.ttf') format('truetype');
+}
+
+.block-editor {
+  position: absolute;
+  z-index: 2;
+  background: var(--paper);
+  color: var(--ink);
+  transform-origin: 0 0;
+  outline: 1px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.block-editor .tiptap {
+  min-height: inherit;
+  outline: none;
+  white-space: pre-wrap;
+}
+
+.block-editor .tiptap :is(p, h1, h2, h3, ol, ul) { margin: 0; }
+.block-editor .tiptap :is(ol, ul) { padding-inline-start: 1.5em; }

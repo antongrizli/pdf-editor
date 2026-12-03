@@ -1,0 +1,15 @@
+[package]
+name = "fonts"
+version = "0.1.0"
+edition = "2021"
+license-file = "../../LICENSE"
+publish = false
+
+[dependencies]
+allsorts = { version = "0.17", default-features = false, features = ["flate2_rust"] }
+thiserror = "2"
+skrifa = "0.50"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = "0.3.2"
+objc2-core-text = "0.3.2"

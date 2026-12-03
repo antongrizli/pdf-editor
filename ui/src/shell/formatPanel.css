@@ -1,0 +1,16 @@
+.format-panel { flex: 0 0 200px; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3); border-left: 1px solid var(--line); background: var(--chrome); overflow-y: auto; }
+.format-panel-collapsed { flex-basis: 40px; align-items: center; padding: var(--space-2) 0; }
+.format-panel-header { display: flex; align-items: center; justify-content: space-between; }
+.format-panel h2 { margin: 0; font-size: var(--font-size-ui); font-weight: 600; }
+.format-panel-empty { margin: 0; color: var(--text-muted); }
+.format-panel-fields { display: grid; gap: var(--space-2); }
+.format-panel-fields label { display: grid; grid-template-columns: 56px 1fr 18px; align-items: center; gap: var(--space-1); }
+.format-panel-fields input { min-width: 0; height: 28px; padding: 0 var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; }
+.format-panel-fields input[aria-invalid='true'] { border-color: var(--danger); }
+.format-panel-fields input:disabled { opacity: 0.45; }
+.format-panel-unit { color: var(--text-muted); }
+
+@media (max-width: 1100px) {
+  .format-panel:not(.format-panel-collapsed) { flex-basis: 168px; padding: var(--space-2); }
+  .format-panel-fields label { grid-template-columns: 44px 1fr 16px; }
+}

@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = ["crates/compress", "crates/fonts", "crates/ocr", "crates/pdf-core", "crates/sign", "src-tauri"]
+
+# Keep source locations for local backtraces and avoid full debug symbols in dependencies.
+# Incremental data is off because it grew to several GB; `scripts/clean-build.sh` bounds the rest.
+[profile.dev]
+debug = "line-tables-only"
+incremental = false
+
+[profile.release]
+strip = true
+
+[profile.dev.package."*"]
+debug = 0
+
+# Image codecs are far too slow unoptimised; the compress tests decode and encode
+# megapixel images. Only affects dev builds of these dependencies.
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.lopdf]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+
+# RSA key generation and signing (crates/sign tests) are big-integer heavy and
+# take tens of seconds unoptimised.
+[profile.dev.package.crypto-bigint]
+opt-level = 3
+[profile.dev.package.crypto-primes]
+opt-level = 3
+[profile.dev.package.rsa]
+opt-level = 3

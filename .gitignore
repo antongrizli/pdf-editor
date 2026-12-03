@@ -1,0 +1,8 @@
+.superpowers/
+target/
+node_modules/
+ui/dist/
+vendor/
+*.pdf.bak
+.DS_Store
+docs/

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26 # Apple Silicon
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      # The UI must be built first: tauri::generate_context! needs ui/dist at
+      # Rust compile time, and it does not exist in a clean checkout.
+      - name: UI install, lint, test, build
+        run: cd ui && npm ci && npm run lint && npm test && npm run build
+
+      - name: Rust toolchain
+        run: rustup toolchain install && rustup show active-toolchain
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Fetch PDFium
+        run: bash scripts/fetch-pdfium.sh
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Clippy (pdf-core library, no features)
+        run: cargo clippy -p pdf-core --lib -- -D warnings
+
+      - name: Rust tests
+        run: cargo test --workspace
+
+      # Prebuilt binary (fast, no compile); pinned to a major tag.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+
+      - name: License gate
+        run: cargo deny check licenses
+
+      - name: Build macOS app bundle
+        # "-" is an ad-hoc signature: it seals the bundle without an Apple certificate.
+        env:
+          APPLE_SIGNING_IDENTITY: "-"
+        run: cd ui && npm run tauri build -- --bundles app
+
+      # ditto keeps the executable bits and symlinks that a plain artifact upload drops.
+      - name: Zip app bundle
+        run: |
+          cd target/release/bundle/macos
+          codesign --verify --deep --strict "PDF Editor.app"
+          ditto -c -k --sequesterRsrc --keepParent "PDF Editor.app" "$RUNNER_TEMP/PDF-Editor-macos-arm64.zip"
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/PDF-Editor-macos-arm64.zip
+          archive: false # already a zip; the artifact takes the file's name
+          if-no-files-found: error

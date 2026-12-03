@@ -1,0 +1,28 @@
+.line-endpoint-handle {
+  position: absolute;
+  z-index: 7;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 2px solid var(--on-paper-accent);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.line-endpoint-handle:hover,
+.line-endpoint-handle:active {
+  background: var(--on-paper-accent);
+}
+
+.line-endpoint-handle:focus-visible {
+  outline: 2px solid var(--on-paper-accent);
+  outline-offset: 2px;
+}
+
+.line-endpoint-preview {
+  z-index: 5;
+}

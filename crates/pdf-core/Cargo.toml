@@ -1,0 +1,42 @@
+[package]
+name = "pdf-core"
+version = "0.1.0"
+edition = "2021"
+license-file = "../../LICENSE"
+publish = false
+
+[dependencies]
+pdfium-render = { version = "0.9", default-features = false, features = ["pdfium_7763", "image_latest"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+lopdf = { version = "=0.47.0", default-features = false }
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+fonts = { path = "../fonts" }
+compress = { path = "../compress" }
+sign = { path = "../sign" }
+ocr = { path = "../ocr" }
+libc = "0.2"
+zip = { version = "9.8.1", default-features = false }
+tempfile = "3"
+zeroize = "1"
+pulldown-cmark = { version = "0.13", default-features = false }
+
+[features]
+# Fault injection for the text-edit verification path. Only this crate's own tests enable it
+# (through the dev-dependency on itself below); no shipped build does.
+test-hooks = []
+
+[dev-dependencies]
+# Palette PNG fixtures (already built for `image`).
+png = "0.18"
+pdf-core = { path = ".", features = ["test-hooks"] }
+compress = { path = "../compress", features = ["test-fixtures"] }
+# Signed-PDF fixtures (tests/signature_state.rs includes crates/sign/tests/common).
+p12-keystore = { version = "=0.4.1" }
+p256 = { version = "0.14.0", features = ["ecdsa", "pkcs8", "getrandom"] }
+rsa = { version = "0.10.0" }
+sha2 = "0.11.1"
+x509-cert = { version = "0.3.1", features = ["builder"] }

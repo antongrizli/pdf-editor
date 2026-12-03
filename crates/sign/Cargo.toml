@@ -1,0 +1,29 @@
+[package]
+name = "sign"
+version = "0.1.0"
+edition = "2021"
+license-file = "../../LICENSE"
+publish = false
+
+# Crypto choice and reasons: docs/superpowers/notes/2026-11-20-signing-dependencies.md
+[dependencies]
+fonts = { path = "../fonts" }
+cms = { version = "=0.3.0-rc.2", features = ["builder"] }
+const-oid = { version = "0.10.3", features = ["db"] }
+der = { version = "0.8.3", features = ["alloc", "derive", "oid"] }
+lopdf = { version = "=0.47.0", default-features = false }
+p12-keystore = { version = "=0.4.1" }
+p256 = { version = "0.14.0", features = ["ecdsa", "pkcs8"] }
+rsa = { version = "0.10.0" }
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.11.1"
+spki = "0.8.1"
+thiserror = "2"
+x509-cert = { version = "0.3.1" }
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"
+serde_json = "1"
+p256 = { version = "0.14.0", features = ["ecdsa", "pkcs8", "getrandom"] }
+x509-cert = { version = "0.3.1", features = ["builder"] }
