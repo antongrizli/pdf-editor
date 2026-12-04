@@ -22,6 +22,16 @@ jobs:
 
       # The UI must be built first: tauri::generate_context! needs ui/dist at
       # Rust compile time, and it does not exist in a clean checkout.
+      # Fails a malformed release tag before the slow steps.
+      - name: Release version from tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(bash scripts/publish-release.sh version "$GITHUB_REF")
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Release script tests
+        run: bash scripts/test-publish-release.sh
+
       - name: UI install, lint, test, build
         run: cd ui && npm ci && npm run lint && npm test && npm run build
 
@@ -50,11 +60,16 @@ jobs:
       - name: License gate
         run: cargo deny check licenses
 
-      - name: Build macOS app bundle
+      - name: Build macOS app bundle and disk image
         # "-" is an ad-hoc signature: it seals the bundle without an Apple certificate.
         env:
           APPLE_SIGNING_IDENTITY: "-"
-        run: cd ui && npm run tauri build -- --bundles app
+        run: |
+          args=(--bundles "app,dmg")
+          if [ -n "${RELEASE_VERSION:-}" ]; then
+            args+=(--config "{\"version\":\"$RELEASE_VERSION\"}")
+          fi
+          cd ui && npm run tauri build -- "${args[@]}"
 
       # ditto keeps the executable bits and symlinks that a plain artifact upload drops.
       - name: Zip app bundle
@@ -69,3 +84,41 @@ jobs:
           path: ${{ runner.temp }}/PDF-Editor-macos-arm64.zip
           archive: false # already a zip; the artifact takes the file's name
           if-no-files-found: error
+
+      - name: Collect release files
+        run: |
+          out="$RUNNER_TEMP/release"
+          mkdir -p "$out"
+          cp target/release/bundle/dmg/*.dmg "$out/PDF-Editor-${RELEASE_VERSION:-nightly}-macos-arm64.dmg"
+          cd "$out"
+          for f in *.dmg; do shasum -a 256 "$f" > "$f.sha256"; done
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-files
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the script compares against the nightly tag
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: ${{ runner.temp }}/release
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-release.sh publish "$RUNNER_TEMP/release"

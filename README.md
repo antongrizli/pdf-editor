@@ -2,6 +2,12 @@
 
 A macOS (Apple Silicon) PDF editor built with Tauri 2 and Rust. Licensed under PolyForm Strict 1.0.0 (see `LICENSE`).
 
+## Download
+
+Get the `.dmg` from [Releases](https://github.com/antongrizli/pdf-editor/releases) (Apple Silicon, macOS 14 or later).
+**nightly** is the latest build of `main`; versioned releases are the stable ones. The app is not notarized: after
+dragging it to Applications, run `xattr -dr com.apple.quarantine "/Applications/PDF Editor.app"`.
+
 ## Prerequisites
 
 - Rust (installed via rustup; `rust-toolchain.toml` pins the toolchain to 1.99.1)
@@ -167,7 +173,17 @@ bash scripts/gen-notices.sh
 
 `.github/workflows/ci.yml` (macos-26, Apple Silicon) builds the UI first (`tauri::generate_context!` needs `ui/dist`),
 then fetches PDFium, runs clippy, tests, `cargo deny check licenses` (cargo-deny installed via
-`taiki-e/install-action`), and builds the `.app` bundle. It runs on pushes, pull requests and manual dispatch.
+`taiki-e/install-action`), and builds the `.app` bundle and `.dmg`. It runs on pushes, pull requests and manual dispatch.
 
 The run's `PDF-Editor-macos-arm64.zip` artifact holds the app. It is signed ad hoc and not notarized, so macOS
 blocks a downloaded copy; after unzipping, run `xattr -dr com.apple.quarantine "PDF Editor.app"`.
+
+## Releases
+
+After all CI checks pass, a push to `main` replaces the **nightly** pre-release (unless only `*.md` files changed since
+it), and a tag creates a stable release whose app version comes from the tag:
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
+```
+
