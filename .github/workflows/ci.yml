@@ -76,6 +76,7 @@ jobs:
         run: |
           cd target/release/bundle/macos
           codesign --verify --deep --strict "PDF Editor.app"
+          bash "$GITHUB_WORKSPACE/scripts/check-pdfium-load.sh" "PDF Editor.app"
           ditto -c -k --sequesterRsrc --keepParent "PDF Editor.app" "$RUNNER_TEMP/PDF-Editor-macos-arm64.zip"
 
       - name: Upload app bundle
