@@ -5122,7 +5122,7 @@ DEALINGS IN THE SOFTWARE.
 ### MIT License
 
 Used by:
-- cookie 0.18.2
+- cookie 0.18.3
 
 <details><summary>License text</summary>
 
