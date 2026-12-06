@@ -1,0 +1,84 @@
+name: Nightly
+
+# Rebuilds the rolling "nightly" pre-release on every change to main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push supersedes a build that is still running.
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+permissions:
+  contents: write # move the `nightly` tag and update its release
+
+jobs:
+  nightly:
+    runs-on: macos-26 # Apple Silicon
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      # tauri::generate_context! needs ui/dist at Rust compile time.
+      - name: UI install and build
+        run: cd ui && npm ci && npm run build
+
+      - name: Rust toolchain
+        run: rustup toolchain install && rustup show active-toolchain
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Fetch PDFium
+        run: bash scripts/fetch-pdfium.sh
+
+      - name: Build macOS dmg
+        # "-" is an ad-hoc signature: it seals the bundle without an Apple certificate.
+        env:
+          APPLE_SIGNING_IDENTITY: "-"
+        run: cd ui && npm run tauri build -- --bundles dmg
+
+      - name: Stage assets
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          cp target/release/bundle/dmg/*.dmg "$RUNNER_TEMP/out/PDF-Editor-nightly-macos-arm64.dmg"
+          cd "$RUNNER_TEMP/out"
+          shasum -a 256 PDF-Editor-nightly-macos-arm64.dmg > PDF-Editor-nightly-macos-arm64.dmg.sha256
+
+      - name: Publish nightly release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Requires an Apple Silicon Mac with macOS 14 or later.
+
+          The app is signed ad hoc and **not notarized**, so macOS blocks a downloaded copy.
+          Drag it to Applications, then run once:
+
+          \`\`\`
+          xattr -dr com.apple.quarantine "/Applications/PDF Editor.app"
+          \`\`\`
+
+          Built from commit ${GITHUB_SHA}.
+          EOF
+
+          # Move the rolling tag to this commit.
+          git tag -f nightly "$GITHUB_SHA"
+          git push -f origin refs/tags/nightly
+
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release edit nightly --title "PDF Editor nightly" --prerelease \
+              --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create nightly --title "PDF Editor nightly" --prerelease \
+              --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release upload nightly --clobber "$RUNNER_TEMP"/out/*
